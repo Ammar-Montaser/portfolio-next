@@ -9,4 +9,4 @@ npm run build
 ```
 
 The page lives in `app/site`. Articles come from the Hype blog and refresh by themselves.
-Pushing to `master` puts the site live: see [docs/DEPLOY.md](docs/DEPLOY.md).
+Pushing to `main` puts the site live: see [docs/DEPLOY.md](docs/DEPLOY.md).

@@ -15,11 +15,11 @@ The site has no passwords or secret keys, so there is nothing to configure.
 
 ## Deploy
 
-**Push to `master` or `founder-redesign`.** GitHub builds the site, tries it, and puts it live in a few minutes
+**Push to `main`.** GitHub builds the site, tries it, and puts it live in a few minutes
 (`.github/workflows/deploy.yml`). If anything fails, the live site stays as it was. Follow it in the repo's **Actions** tab,
 where **Run workflow** also deploys again without a push.
 
-No key is stored in GitHub. Google trusts this repo by its ID, and only for those two branches
+No key is stored in GitHub. Google trusts this repo by its ID, and only for that branch
 (workload identity pool `github`, provider `portfolio`). To deploy from another branch, add it both there and in the workflow.
 
 ### By hand, without GitHub

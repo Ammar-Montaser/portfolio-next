@@ -1,10 +1,10 @@
-# Every push to these branches builds the site and puts it live on ammarmontaser.com.
+# Every push to main builds the site and puts it live on ammarmontaser.com.
 # GitHub signs in to Google Cloud without a stored key: see docs/DEPLOY.md.
 name: Deploy
 
 on:
   push:
-    branches: [master, founder-redesign]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
