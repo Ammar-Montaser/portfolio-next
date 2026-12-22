@@ -1,0 +1,11 @@
+# What `gcloud builds submit` leaves out of the upload
+.git
+.next
+node_modules
+.vercel
+.claude
+blender
+docs
+.env*
+*.tsbuildinfo
+.DS_Store

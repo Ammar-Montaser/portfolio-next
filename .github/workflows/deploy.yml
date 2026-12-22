@@ -1,0 +1,56 @@
+# Every push to these branches builds the site and puts it live on ammarmontaser.com.
+# GitHub signs in to Google Cloud without a stored key: see docs/DEPLOY.md.
+name: Deploy
+
+on:
+  push:
+    branches: [master, founder-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets this run prove to Google which repo and branch it is
+
+concurrency:
+  group: deploy # one at a time, so an older push can never land on top of a newer one
+
+env:
+  PROJECT: ammar-portfolio-site
+  REGION: europe-west1
+  IMAGE: europe-west1-docker.pkg.dev/ammar-portfolio-site/web/portfolio:${{ github.sha }}-${{ github.run_attempt }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # stops here on any type or build error, and the live site stays as it was
+      - name: Build
+        run: docker build -t "$IMAGE" .
+
+      - name: Try the build
+        run: |
+          docker run -d --name site -p 8080:8080 "$IMAGE"
+          for path in / /llms.txt /sitemap.xml /robots.txt; do
+            curl -fsS --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null "http://localhost:8080$path" && echo "ok $path"
+          done
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: projects/85404290327/locations/global/workloadIdentityPools/github/providers/portfolio
+          service_account: portfolio-deploy@ammar-portfolio-site.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+
+      - name: Upload
+        run: |
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker push "$IMAGE"
+
+      - name: Go live
+        run: gcloud run deploy portfolio --project="$PROJECT" --region="$REGION" --image="$IMAGE" --quiet
+
+      - name: Check the live site
+        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null https://ammarmontaser.com/ && echo live

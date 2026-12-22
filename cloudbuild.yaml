@@ -1,0 +1,15 @@
+# Builds the site's container and stores it in Artifact Registry. It does not deploy:
+# `gcloud run deploy` does that afterwards (docs/DEPLOY.md), so the build account needs no deploy rights.
+
+substitutions:
+  _TAG: manual
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, "europe-west1-docker.pkg.dev/$PROJECT_ID/web/portfolio:${_TAG}", .]
+
+images:
+  - europe-west1-docker.pkg.dev/$PROJECT_ID/web/portfolio:${_TAG}
