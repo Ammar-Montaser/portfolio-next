@@ -40,7 +40,7 @@ export type Chapter = { year: string; title: string; text: string; img?: string;
 
 /** Newest first: from the next step back to where it started. */
 export const STORY: Chapter[] = [
-  { year: "2030", title: "Forbes 30 Under 30", text: "One step in a bigger picture: getting people everywhere off their phones and out together.", art: "countdown" },
+  { year: "Before 2030", title: "Forbes 30 Under 30", text: "One step in a bigger picture: getting people everywhere off their phones and out together.", art: "countdown" },
   { year: "2026", title: "Live in four cities", text: "Dubai, Abu Dhabi, Sharjah and Cairo. 6,500+ people and 600+ hangouts created so far.", art: "hype" },
   { year: "2025", title: "Bump becomes Hype", text: "AUC Venture Lab, a demo-day stage and a new name. Then Antler's residency in Riyadh.", img: "/story/2025-vlab.webp", alt: "Ammar on stage at the AUC Venture Lab demo day", w: 1300, h: 1093 },
   { year: "2024", title: "Rebuilt as Bump", text: "I came back and rebuilt the whole thing from scratch.", img: "/story/2024-bump.webp", alt: "Two phones showing the Bump app", w: 1100, h: 786 },

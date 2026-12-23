@@ -107,7 +107,7 @@ h2{font:800 clamp(34px,5vw,68px)/1.12 var(--head);letter-spacing:-.025em;text-wr
 .story{background:var(--w);border-top:2px solid var(--ln);overflow:hidden}.track{padding:clamp(80px,10vw,130px) var(--gut)}
 .story ol{display:grid;gap:64px;margin-top:56px}
 .chap img,.chap-art{width:100%;border:2px solid var(--ln);border-radius:20px;background:var(--w);object-fit:cover}
-.year{font-size:clamp(50px,5vw,74px);line-height:.9;margin:22px 0 4px -.03em}
+.year{font-size:clamp(50px,5vw,74px);line-height:.9;margin:22px 0 4px -.03em}.year small{font-size:.44em;letter-spacing:-.03em;margin-right:.12em}
 .chap h3{font:800 24px/1.2 var(--head);letter-spacing:-.015em;margin-top:12px}.chap p:last-child{margin-top:8px;color:var(--t2);max-width:30em;text-wrap:pretty}
 .chap-art{aspect-ratio:4/3;overflow:hidden}.chap-logo{background:var(--p);display:grid;place-items:center}.tags svg{display:block;width:100%;height:100%}
 .chap .chap-logo img{width:72%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}

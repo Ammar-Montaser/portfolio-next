@@ -19,7 +19,7 @@ This is Ammar's personal site. Contact: me@ammarmontaser.com. Interests: ${INTER
 
 ${FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
 
-### Timeline, in Ammar's words, newest first (2030 is still ahead: a step Ammar is working towards, not something that has happened)
+### Timeline, in Ammar's words, newest first (the first one is still ahead: a step Ammar is working towards, not something that has happened)
 
 ${STORY.map((s) => `- ${s.year}, ${s.title}: ${s.text}`).join("\n")}
 

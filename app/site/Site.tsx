@@ -170,7 +170,7 @@ export default function Site({ articles }: { articles: Article[] }) {
                   {c.art === "countdown" && <Countdown />}
                   {c.art === "tags" && <DogTags />}
                   {c.art === "hype" && <div className="chap-art chap-logo"><img src="/hype/wordmark.webp" alt="Hype" width={1235} height={666} loading="lazy" /></div>}
-                  <p className="heavy year">{c.year}</p>
+                  <p className="heavy year">{c.year.startsWith("Before ") && <small>Before </small>}{c.year.replace("Before ", "")}</p>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
                 </li>
