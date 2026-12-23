@@ -1,13 +1,58 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { TURNS_30 } from "./data";
 
 const FIRST_PITCH = Date.parse("2016-01-01T00:00:00+04:00");
 // two wavelengths wider than the numerals, so it can slide by one and loop without a seam
 const WAVE = "M-200 0q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V-200H-200z";
 
-/** Time left until the 30th birthday. The big 30 fills up from the first pitch in 2016 to the day itself. */
+const GLASS = "M281 30v16c0 24 24 30 24 45s-24 21-24 45v16h58v-16c0-24-24-30-24-45s24-21 24-45V30z";
+
+// Specks scattered over an 80 by 70 patch of sand: one near each point of a loose grid, nudged by a fixed
+// number sequence, so they look random but come out the same on the server and in the browser.
+const GRAINS = (() => {
+  const sizes = ["", "", ""];
+  let r = 7;
+  const next = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let y = 0; y < 70; y += 2.9) for (let x = 270; x < 350; x += 2.9) sizes[Math.floor(next() ** 1.7 * 3)] += `M${(x + next() * 2.8).toFixed(1)} ${(y + next() * 2.8).toFixed(1)}h.01`;
+  return sizes;
+})();
+const Sand = ({ d }: { d: string }) => <><path d={d} />{GRAINS.map((g, i) => <path key={i} className={`speck speck-${i}`} d={g} />)}</>;
+
+const SAND_TOP = "M270 0q22 1 40 9 18-8 40-9v91h-80z";
+const SAND_LOW = "M270 6q26-1 40-13 14 12 40 13v80h-80z";
+
+/** Drawn inside the countdown's svg. `full` is the share of the time that has run out. */
+function Hourglass({ full, running }: { full: number; running: boolean }) {
+  // both bulbs narrow towards the neck, so the height of the sand goes with the root of what is left
+  const top = Math.sqrt(1 - full);
+  return (
+    <g className="hourglass">
+      <clipPath id="top-bulb"><path d="M270 20h80v71h-80z" /></clipPath>
+      <clipPath id="sand-top"><path d={SAND_TOP} /></clipPath>
+      <clipPath id="sand-low"><path d={SAND_LOW} /></clipPath>
+      <clipPath id="glass"><path d={GLASS} /></clipPath>
+      <g clipPath="url(#glass)">
+        <g clipPath="url(#top-bulb)">
+          <g className="count-level" style={{ transform: `translateY(${91 - 57 * top}px)` }}><g clipPath="url(#sand-top)"><Sand d={SAND_TOP} /></g></g>
+        </g>
+        {running && <path className="stream" d="M310 88v64" />}
+        {running && <path className="stream is-fine" d="M308.4 92v60M311.7 90v62" />}
+        <g className="count-level" style={{ transform: `translateY(${152 - 57 * (1 - top)}px)` }}>
+          <g clipPath="url(#sand-low)"><Sand d={SAND_LOW} /></g>
+          {running && [[-12, 9], [11, 8], [-7, 5], [15, 11], [6, 4]].map(([x, y], i) => (
+            <circle key={i} className="hop" cx="310" cy="-7" r="1.2" style={{ "--x": `${x}px`, "--y1": `${y}px`, animationDelay: `${i * -0.19}s` } as CSSProperties} />
+          ))}
+        </g>
+      </g>
+      <path className="glass" d={GLASS} />
+      <path d="M276 19h68a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-68a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5zM276 149h68a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-68a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5z" />
+    </g>
+  );
+}
+
+/** Time left until the 30th birthday. The big 30 fills up from the first pitch in 2016 to the day itself, and the hourglass runs down over the same stretch. */
 export function Countdown() {
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
@@ -35,13 +80,14 @@ export function Countdown() {
   return (
     <div className="chap-art count" role="timer" aria-label="Countdown to my 30th birthday">
       <p className="count-top">Until I turn</p>
-      <svg className="count-30" viewBox="0 0 340 172" aria-hidden="true">
+      <svg className="count-30" viewBox="0 0 350 172" aria-hidden="true">
         {/* solid numerals, then the part still empty painted over them, so no seam shows where they meet */}
-        <clipPath id="thirty"><text x="170" y="164" textAnchor="middle">30</text></clipPath>
-        <text className="count-ink" x="170" y="164" textAnchor="middle">30</text>
+        <clipPath id="thirty"><text x="124" y="160" textAnchor="middle">30</text></clipPath>
+        <text className="count-ink" x="124" y="160" textAnchor="middle">30</text>
         <g clipPath="url(#thirty)">
-          <g className="count-level" style={{ transform: `translateY(${166 - full * 158}px)` }}><path className="count-wave" d={WAVE} /></g>
+          <g className="count-level" style={{ transform: `translateY(${162 - full * 140}px)` }}><path className="count-wave" d={WAVE} /></g>
         </g>
+        <Hourglass full={full} running={s > 0} />
       </svg>
       <dl>
         {units.map(([unit, n]) => <div key={unit}><dt>{unit}</dt><dd><span key={n}>{n}</span></dd></div>)}
