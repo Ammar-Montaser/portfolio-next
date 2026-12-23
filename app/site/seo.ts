@@ -6,7 +6,7 @@ export const TITLE = "Ammar Montaser | Founder of Hype, the AI hangout app";
 export const DESC = "Ammar Montaser is a Dubai-based software engineer and the founder of Hype, the AI hangout app live in Dubai, Abu Dhabi, Sharjah and Cairo.";
 
 /** Day the page's own content last changed. Move it when the copy changes: the sitemap and structured data read it. */
-export const PAGE_UPDATED = "2026-12-22";
+export const PAGE_UPDATED = "2026-12-23";
 
 /** Newest of the page's own date and the articles it lists. */
 export const lastUpdated = (articles: Article[]) => new Date(Math.max(...[PAGE_UPDATED, ...articles.map((a) => a.updatedAt)].map((d) => Date.parse(d))));

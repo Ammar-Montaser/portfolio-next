@@ -32,16 +32,22 @@ export const FAQ = [
   ["How did Hype start?", "Hype began as a notebook sketch in 2020, became a graduation project called The Hub, and won first place in software engineering at Abu Dhabi University in 2022. It was rebuilt as Bump in 2024 and renamed Hype in 2025, the year it joined AUC Venture Lab and Antler's residency in Riyadh."],
 ];
 
-export type Chapter = { year: string; title: string; text: string; img?: string; alt?: string; w?: number; h?: number };
+/** 1 October 2030, midnight in Dubai. */
+export const TURNS_30 = Date.parse("2030-10-01T00:00:00+04:00");
 
+/** Each chapter shows a photo (img) or something drawn (art). */
+export type Chapter = { year: string; title: string; text: string; img?: string; alt?: string; w?: number; h?: number; art?: "countdown" | "hype" | "tags" };
+
+/** Newest first: from the next step back to where it started. */
 export const STORY: Chapter[] = [
-  { year: "2016", title: "First pitch, grade 8", text: "I built an Android app for my school and stood up in class to pitch it. I haven't really stopped since.", img: "/story/2016-samis.webp", alt: "Ammar as a schoolboy presenting his SAMIS Android app on a projector", w: 960, h: 720 },
-  { year: "2020", title: "An idea in a notebook", text: "Making plans with people was harder than it should be. I sketched a fix by hand, screen by screen.", img: "/story/2020-notebook.webp", alt: "Three notebook pages of hand-drawn app screens", w: 1100, h: 553 },
-  { year: "2022", title: "The Hub wins first place", text: "The notebook became The Hub, my graduation project. It took first place in software engineering at Abu Dhabi University.", img: "/story/2022-first.webp", alt: "Ammar presenting beside a slide announcing the first place win", w: 1087, h: 487 },
-  { year: "2023", title: "Launch paused, boots on", text: "Military service came first. I spent the year leading a small team that turned the base's paperwork into software.", img: "/story/2023-boots.webp", alt: "A pair of worn black army boots in the sun", w: 1100, h: 535 },
-  { year: "2024", title: "Rebuilt as Bump", text: "I came back and rebuilt the whole thing from scratch.", img: "/story/2024-bump.webp", alt: "Two phones showing the Bump app", w: 1100, h: 786 },
+  { year: "2030", title: "Forbes 30 Under 30", text: "One step in a bigger picture: getting people everywhere off their phones and out together.", art: "countdown" },
+  { year: "2026", title: "Live in four cities", text: "Dubai, Abu Dhabi, Sharjah and Cairo. 6,500+ people and 600+ hangouts created so far.", art: "hype" },
   { year: "2025", title: "Bump becomes Hype", text: "AUC Venture Lab, a demo-day stage and a new name. Then Antler's residency in Riyadh.", img: "/story/2025-vlab.webp", alt: "Ammar on stage at the AUC Venture Lab demo day", w: 1300, h: 1093 },
-  { year: "2026", title: "Live in four cities", text: "Dubai, Abu Dhabi, Sharjah and Cairo. 6,500+ people and 600+ hangouts created so far." },
+  { year: "2024", title: "Rebuilt as Bump", text: "I came back and rebuilt the whole thing from scratch.", img: "/story/2024-bump.webp", alt: "Two phones showing the Bump app", w: 1100, h: 786 },
+  { year: "2023", title: "Launch paused, boots on", text: "Military service came first. I spent the year leading a small team that turned the base's paperwork into software.", art: "tags" },
+  { year: "2022", title: "The Hub wins first place", text: "The notebook became The Hub, my graduation project. It took first place in software engineering at Abu Dhabi University.", img: "/story/2022-first.webp", alt: "Ammar presenting beside a slide announcing the first place win", w: 1087, h: 487 },
+  { year: "2020", title: "An idea in a notebook", text: "Making plans with people was harder than it should be. I sketched a fix by hand, screen by screen.", img: "/story/2020-notebook.webp", alt: "Three notebook pages of hand-drawn app screens", w: 1100, h: 553 },
+  { year: "2016", title: "First pitch, grade 8", text: "I built an Android app for my school and stood up in class to pitch it. I haven't really stopped since.", img: "/story/2016-samis.webp", alt: "Ammar as a schoolboy presenting his SAMIS Android app on a projector", w: 960, h: 720 },
 ];
 
 /** Lead projects: YouTube id, title, line, poster, length. */

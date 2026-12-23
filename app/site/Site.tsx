@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Nav from "./Nav";
 import About from "./About";
+import { Countdown, DogTags } from "./ChapterArt";
 import Contact from "./Contact";
 import Portrait3D from "./Portrait3D";
 import Crowd from "./Crowd";
@@ -160,14 +161,15 @@ export default function Site({ articles }: { articles: Article[] }) {
           <div className="track">
             <header className="story-head">
               <h2>Ten years to get <span className="mark">here</span></h2>
-              <p className="lead">A school pitch, a notebook, a year in the army and two name changes. This is how one idea became Hype.</p>
+              <p className="lead">A school pitch, a notebook, a year in the army and two name changes. This is how one idea became Hype, starting with the next step.</p>
             </header>
             <ol>
               {STORY.map((c) => (
-                <li key={c.year} className={c.img ? "chap" : "chap chap-now"}>
-                  {c.img ? <img src={c.img} alt={c.alt} width={c.w} height={c.h} loading="lazy" /> : (
-                    <div className="chap-logo"><img src="/hype/wordmark.webp" alt="Hype" width={1235} height={666} loading="lazy" /></div>
-                  )}
+                <li key={c.year} className="chap">
+                  {c.img && <img src={c.img} alt={c.alt} width={c.w} height={c.h} loading="lazy" />}
+                  {c.art === "countdown" && <Countdown />}
+                  {c.art === "tags" && <DogTags />}
+                  {c.art === "hype" && <div className="chap-art chap-logo"><img src="/hype/wordmark.webp" alt="Hype" width={1235} height={666} loading="lazy" /></div>}
                   <p className="heavy year">{c.year}</p>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
